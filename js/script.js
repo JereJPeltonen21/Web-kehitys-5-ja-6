@@ -60,6 +60,7 @@ animalForm.addEventListener("submit", function (event) {
         console.log(localItem)
     }
 
+    // Git testi
     
 
     // TODO: Clear previous errors / Tyhjennä edelliset virheet.
