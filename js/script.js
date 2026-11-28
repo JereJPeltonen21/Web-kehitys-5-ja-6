@@ -60,8 +60,6 @@ animalForm.addEventListener("submit", function (event) {
         console.log(localItem)
     }
 
-    // Git testi
-    
 
     // TODO: Clear previous errors / Tyhjennä edelliset virheet.
     // TODO: Read and trim values / Lue ja trimmaa kenttien arvot.
@@ -82,8 +80,30 @@ const discountMessage = document.getElementById("discountMessage");
 
 sponsorForm.addEventListener("submit", function (event) {
     event.preventDefault();
+    discountMessage.textContent = "";
 
-    console.log(yearsInput.value);
+    // Muuttaa syötteet numeroiksi
+    const yearlyPayment = Number(animalType.value);
+    const years = Number(yearsInput.value);
+
+    // Laskee hinnan
+    let calculatedCost = yearlyPayment * years;
+
+    // Laskee alennuksen jos on yli 2 vuotta
+    if (years > 2) {
+        calculatedCost *= 0.8;
+        discountMessage.textContent += "20%  alennus yli 2 vuodesta";
+    }
+
+    // Laskee alennuksen jos vähintään yli 5 vuotta
+    if (years >= 5) {
+        calculatedCost -= 5;
+        discountMessage.textContent += " sekä 5 € alennus vähintään 5 vuodesta.";
+    }
+
+    // Näyttää alennetun hinnan ja näyttää hinnan kahdella desimaalilla
+    cost.textContent = "Yhteensä: " + calculatedCost.toFixed(2) + " €";
+
     // TODO: Convert input values with Number().
     // TODO: Muunna syötteet numeroiksi Number()-funktiolla.
     // TODO: Calculate the price and apply discounts.
