@@ -57,7 +57,7 @@ animalForm.addEventListener("submit", function (event) {
 
         localStorage.setItem("ws05Animal", JSON.stringify(localItem));
         
-        console.log(localItem)
+        console.log(localItem);
     }
 
 
@@ -117,6 +117,15 @@ const clearButton = document.getElementById("clearAnimal");
 const savedAnimal = document.getElementById("savedAnimal");
 
 function loadAnimal() {
+    const localAnimal = localStorage.getItem("ws05Animal");
+    //const lsOlio = JSON.parse(localAnimal);
+
+    console.log(localAnimal);
+    savedAnimal.textContent = localAnimal;
+
+    //console.log(lsOlio);
+    //savedAnimal.textContent = lsOlio;
+
     // TODO: Read ws05Animal. Handle null before using JSON.parse().
     // TODO: Lue ws05Animal. Tarkista null ennen JSON.parse()-muunnosta.
     // TODO: Display name, species and note with textContent.
@@ -125,9 +134,14 @@ function loadAnimal() {
 
 loadButton.addEventListener("click", loadAnimal);
 clearButton.addEventListener("click", function () {
+    localStorage.removeItem("ws05Animal");
+    savedAnimal.textContent = "";
+
     // TODO: Remove ws05Animal and update the displayed result.
     // TODO: Poista ws05Animal ja päivitä sivulla näkyvä tulos.
 });
+
+loadAnimal();
 
 // TODO: Call loadAnimal() here to restore data when the page opens.
 // TODO: Kutsu loadAnimal() tässä, jotta tiedot palautuvat sivun avautuessa.
