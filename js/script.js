@@ -118,13 +118,9 @@ const savedAnimal = document.getElementById("savedAnimal");
 
 function loadAnimal() {
     const localAnimal = localStorage.getItem("ws05Animal");
-    //const lsOlio = JSON.parse(localAnimal);
+    const lsOlio = JSON.parse(localAnimal);
 
-    console.log(localAnimal);
-    savedAnimal.textContent = localAnimal;
-
-    //console.log(lsOlio);
-    //savedAnimal.textContent = lsOlio;
+    savedAnimal.textContent = lsOlio.name + ", " + lsOlio.species +  ", " + lsOlio.note;
 
     // TODO: Read ws05Animal. Handle null before using JSON.parse().
     // TODO: Lue ws05Animal. Tarkista null ennen JSON.parse()-muunnosta.
@@ -135,7 +131,7 @@ function loadAnimal() {
 loadButton.addEventListener("click", loadAnimal);
 clearButton.addEventListener("click", function () {
     localStorage.removeItem("ws05Animal");
-    savedAnimal.textContent = "";
+    savedAnimal.textContent = "Tallennetun eläimen tiedot näkyvät tässä.";
 
     // TODO: Remove ws05Animal and update the displayed result.
     // TODO: Poista ws05Animal ja päivitä sivulla näkyvä tulos.
